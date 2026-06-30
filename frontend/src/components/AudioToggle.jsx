@@ -46,19 +46,23 @@ export const AudioToggle = () => {
   };
 
   const toggle = async () => {
-    if (!on) {
-      if (!nodesRef.current) nodesRef.current = build();
-      const n = nodesRef.current;
-      if (!n) return;
-      ctxRef.current = n.ctx;
-      if (n.ctx.state === "suspended") await n.ctx.resume();
-      n.master.gain.cancelScheduledValues(n.ctx.currentTime);
-      n.master.gain.linearRampToValueAtTime(0.5, n.ctx.currentTime + 1.2);
-      setOn(true);
-    } else {
-      const n = nodesRef.current;
-      if (n) n.master.gain.linearRampToValueAtTime(0.0, n.ctx.currentTime + 0.6);
-      setOn(false);
+    try {
+      if (!on) {
+        if (!nodesRef.current) nodesRef.current = build();
+        const n = nodesRef.current;
+        if (!n) return;
+        setOn(true);
+        ctxRef.current = n.ctx;
+        if (n.ctx.state === "suspended") await n.ctx.resume();
+        n.master.gain.cancelScheduledValues(n.ctx.currentTime);
+        n.master.gain.linearRampToValueAtTime(0.5, n.ctx.currentTime + 1.2);
+      } else {
+        setOn(false);
+        const n = nodesRef.current;
+        if (n) n.master.gain.linearRampToValueAtTime(0.0, n.ctx.currentTime + 0.6);
+      }
+    } catch (e) {
+      // Audio may be blocked by the browser; keep UI state consistent.
     }
   };
 
@@ -74,7 +78,7 @@ export const AudioToggle = () => {
       data-testid="audio-toggle"
       data-cursor={on ? "Silenciar" : "Sonido"}
       aria-label={on ? "Desactivar sonido ambiental" : "Activar sonido ambiental"}
-      className="fixed bottom-5 right-5 z-[9000] flex items-center gap-2 bg-black/60 backdrop-blur-md border border-white/15 hover:border-[#005ce6] px-3 py-2.5 transition-colors group"
+      className="fixed bottom-5 left-5 z-[9000] flex items-center gap-2 bg-black/60 backdrop-blur-md border border-white/15 hover:border-[#005ce6] px-3 py-2.5 transition-colors group"
     >
       {on ? (
         <Volume2 size={15} className="text-[#005ce6]" />

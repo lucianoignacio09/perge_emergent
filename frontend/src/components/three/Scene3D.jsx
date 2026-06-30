@@ -45,7 +45,7 @@ export const Scene3D = ({ quality = "high", postfx = true }) => {
 
       <group position={[0, 0, 0]}>
         <ModuleObject quality={quality} />
-        <FlowParticles count={count} />
+        <FlowParticles key={count} count={count} />
         <ContactShadows position={[0, -2, 0]} opacity={0.5} scale={14} blur={2.6} far={5} color="#000000" />
       </group>
 
