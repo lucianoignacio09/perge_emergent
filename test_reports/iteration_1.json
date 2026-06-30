@@ -1,0 +1,62 @@
+{
+  "summary": "Frontend-only testing of PERGE Comercializadora 3D experience. Tested loader gating, hero CTAs, navbar smooth-scroll, Solutions Explorer (5 categories + 3 hotspots), Product View variants/CTAs, Capabilities desktop nodes & mobile rows, Quote form validation/success/reset (verified NO backend POST), Audio toggle, and mobile responsive behavior. Used ?capture=1 to freeze hero canvas. Most flows pass; two real bugs found: (1) Audio toggle button is overlapped by Emergent badge and its on/off label never updates in practice; (2) THREE.js WebGLAttributes runtime error overlay appears when viewport is resized between desktop and mobile.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "AudioToggle (frontend/src/components/AudioToggle.jsx)",
+        "issue": "Audio toggle button is positioned at fixed bottom-5 right-5 and is intercepted by the 'Made with Emergent' badge (#emergent-badge). Real user clicks are blocked. Also, label 'Audio OFF' never changes to 'Audio ON' after clicks in the test run (force=true clicked the button but state didn't toggle visually) — likely because the async AudioContext.resume()/build() path can fail silently in some browsers and setOn(true) is never reached. UX expectation per spec: label must toggle between 'Audio OFF' and 'Audio ON'.",
+        "selector": "[data-testid=\"audio-toggle\"]",
+        "priority": "HIGH"
+      },
+      {
+        "component": "WebGL / Three.js scene (Scene3D / ViewerCanvas)",
+        "issue": "THREE.WebGLAttributes runtime error overlay appears on viewport resize: 'The size of the buffer attribute's array buffer does not match the original size. Resizing buffer attributes is not supported.' Stack points to Object.update -> projectObject -> WebGLRenderer.render. Likely caused by a geometry whose BufferAttribute size is mutated after initial allocation (e.g., useMemo dependency change or count change between renders).",
+        "selector": "iframe[id^='webpack-dev-server'] / react-error-overlay",
+        "priority": "HIGH"
+      }
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {
+        "screen": "Bottom-right corner (global)",
+        "issues": ["AudioToggle at bottom-5 right-5 collides with the 'Made with Emergent' badge (also bottom-right). Move audio toggle to bottom-5 left-5 or above the badge, or raise its visual position so the badge does not intercept clicks."]
+      },
+      {
+        "screen": "Three.js console",
+        "issues": ["THREE.Clock deprecation warning repeated many times — switch to THREE.Timer.", "Repeated 'GPU stall due to ReadPixels' warnings without ?capture=1; capture flag works as documented and is needed for stable testing."]
+      }
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Move/restyle [data-testid=audio-toggle] so it is not overlapped by #emergent-badge (e.g., bottom-5 left-5, or bottom-20 right-5).",
+    "Fix AudioToggle state update — call setOn(true) BEFORE the async ctx.resume()/gain ramp, or use try/catch and update state regardless so the label always toggles. Also guard against build() returning null without UI feedback.",
+    "Fix THREE.js BufferAttribute resize error in Scene3D/ViewerCanvas — ensure geometry/instanced-mesh count is stable across renders or recreate the geometry when count changes instead of mutating attribute array.",
+    "Replace THREE.Clock with THREE.Timer to remove deprecation noise."
+  ],
+  "critical_code_review_comments": [
+    "AudioToggle.jsx: setOn(true) is called only after `await n.ctx.resume()` succeeds; any exception (autoplay policy, missing user-gesture flag in synthetic env) prevents the label from updating. Move setOn before the async work or wrap in try/finally.",
+    "App.js: when caps.reducedMotion is true, Journey switches to JourneyStatic but Lenis is also disabled — looks correct. However the WebGL Journey component runs a permanent requestAnimationFrame loop (Journey.jsx loop()) that reads getBoundingClientRect every frame even when off-screen; this should be gated by inView/scrollState to save CPU.",
+    "Journey.jsx: hero buttons rely on document.querySelector for smooth-scroll; consider useCallback + refs for testability and reliability.",
+    "QuoteForm.jsx: file input is purely demonstrative — confirmed no network call on submit (verified). Good.",
+    "SolutionsExplorer.jsx: hotspots use absolute % positioning which can drift on tall/narrow viewports; consider clamping or hiding more gracefully.",
+    "Capabilities.jsx: SVG dash animation always animates while in view — fine. NODES coords are hard-coded for viewBox 1000x560 which scales OK.",
+    "Three.js deprecation warnings (THREE.Clock) and ReadPixels GPU stalls indicate the WebGL pipeline could be tuned; ?capture=1 mitigates the second.",
+    "Footer (not in scope) — not reviewed deeply."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "n/a (skipped per request)", "frontend": "85%"},
+  "test_credentials": "None required",
+  "seed_data_creation": "None",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Use base URL with ?capture=1 to avoid GPU pixel-readback stalls when scripting. Loader takes ~2-3s; wait before interacting. All 5 category-* testids, 3 hotspot-* (desktop only), 3 variant-* testids, 6 capability-node-{importacion,logistica,bodegaje,transporte,comercial,especiales} (desktop) and corresponding capability-row-* (mobile) exist and work. Quote form is verified frontend-only — no POST requests observed during submit. Two bugs to retest after fix: (1) AudioToggle label toggling AND click target not overlapped by Emergent badge; (2) Three.js buffer attribute resize error on viewport changes between desktop<->mobile.",
+  "rca_of_the_issue": {
+    "audio_toggle": "Root cause likely two-fold: (a) z-order/position collision with the global Emergent badge (#emergent-badge) in the bottom-right intercepts pointer events, preventing real user clicks; (b) inside toggle(), setOn(true) only fires after `await n.ctx.resume()` and successful gain ramping — if AudioContext creation or resume throws/rejects silently, the visual label never updates. Reproduction: open the site in any browser, attempt to click the bottom-right audio button — clicks land on the Emergent badge link instead. Mitigation: reposition the toggle to bottom-5 left-5 OR add `pointer-events-none` to the badge wrapper where it overlaps; AND call setOn(!on) synchronously at the start of toggle(), then perform audio context work inside try/catch.",
+    "three_webgl_buffer_error": "Triggered when the user resizes the viewport (e.g., desktop->mobile). Indicates a BufferAttribute's underlying array size changes between renders, which Three.js disallows. Likely in Scene3D or ViewerCanvas a particle/line system recomputes its count from caps.mobile or viewport size. Mitigation: dispose & recreate the geometry on size change, or fix the particle count to a constant decided once."
+  }
+}

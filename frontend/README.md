@@ -1,70 +1,112 @@
-# Getting Started with Create React App
+# PERGE Comercializadora — Experiencia web conceptual
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+> Experiencia demostrativa de alto impacto: **“De la necesidad al destino”**.
+> Todo el contenido (categorías, productos, especificaciones, datos) es **conceptual** y no constituye afirmaciones verificadas sobre PERGE.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## 1. Concepto creativo
 
-### `npm start`
+La web representa el recorrido de un producto a través de la operación de PERGE Comercializadora:
+**Necesidad → Solución → Origen → Importación → Bodegaje → Transporte → Entrega.**
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Un **módulo industrial 3D** (con costura emisiva azul y anillos técnicos orbitando) actúa como el "producto" que se ensambla y avanza mientras el usuario hace scroll. Partículas representan el flujo logístico; la cámara orbita y se aleja a medida que avanza el relato. El cierre lleva del impacto visual a la acción comercial (cotización / requerimiento técnico).
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 2. Decisiones de diseño
 
-### `npm test`
+- **Dirección artística:** industrial, sobria, técnica. Fondo carbón `#0A0A0A`, superficies grafito, retículas técnicas y grano sutil.
+- **Acento de marca:** azul PERGE `#005CE6` (derivado del logo) + cian técnico `#00E6FF` para datos/estados. Sin gradientes púrpura.
+- **Tipografía:** `Cabinet Grotesk` (display), `IBM Plex Sans` (texto), `JetBrains Mono` (datos, códigos, coordenadas, etiquetas).
+- **Layout:** asimétrico, alineado a la izquierda, mucho espacio, ritmo editorial; rejillas tipo "data-dense" con bordes de 1px.
+- **Microinteracciones:** cursor contextual, botones con hover de borde azul, subrayados animados, reveals en scroll, HUD con coordenadas.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 3. Tecnologías utilizadas
 
-### `npm run build`
+- **React 19** (CRA + CRACO).
+- **3D:** `three`, `@react-three/fiber` v9, `@react-three/drei` v10, `@react-three/postprocessing` (Bloom + Vignette).
+- **Animación / scroll:** `gsap` y **`lenis`** (smooth scroll).
+- **Iconos:** `lucide-react`.
+- **Estilos:** TailwindCSS + CSS variables.
+- **Audio:** WebAudio API (drone industrial generado, sin archivos), apagado por defecto.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 4. Dependencias agregadas
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```
+three  @react-three/fiber  @react-three/drei  @react-three/postprocessing  gsap  lenis
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 5. Archivos principales
 
-### `npm run eject`
+```
+frontend/src/
+├── App.js                       # Composición + Lenis + loader gating + reveals
+├── index.css                    # Fuentes, variables, cursor, grano, utilidades
+├── data/demo.js                 # Contenido demostrativo (etapas, categorías, producto, capacidades)
+├── lib/
+│   ├── scrollState.js           # Estado compartido para el render loop 3D (sin re-render)
+│   └── useEnvironment.js        # Detección WebGL / reduced-motion / mobile / useInView
+└── components/
+    ├── Loader.jsx               # Carga industrial (contador mono)
+    ├── Cursor.jsx               # Cursor contextual (desactivado en táctil)
+    ├── Navbar.jsx / AudioToggle.jsx / Logo.jsx / Footer.jsx
+    ├── Journey.jsx              # Narrativa 3D con scroll (7 etapas, canvas pinneado)
+    ├── JourneyStatic.jsx        # Fallback accesible / sin WebGL / reduced-motion
+    ├── SolutionsExplorer.jsx    # Explorador de categorías + visor 3D + hotspots
+    ├── ProductView.jsx          # Ficha de producto demostrativa (3D, specs, variantes, docs)
+    ├── Capabilities.jsx         # Mapa operativo interconectado (SVG)
+    ├── QuoteForm.jsx            # Formulario conceptual (solo frontend)
+    └── three/
+        ├── Scene3D.jsx          # Luces, environment (Lightformers), cámara, postFX
+        ├── ModuleObject.jsx     # Objeto 3D principal (se ensambla por etapa)
+        ├── FlowParticles.jsx    # Partículas de flujo logístico
+        └── ViewerCanvas.jsx     # Visor 3D reutilizable (explorador + producto)
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## 6. Cómo modificar contenido
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- **Textos / etapas / categorías / producto / capacidades:** edita **`src/data/demo.js`** (centraliza todo el contenido).
+- **Mensaje del hero:** `src/components/Journey.jsx` (bloque `stage === 0`) y `JourneyStatic.jsx`.
+- **Colores / fuentes:** variables CSS en `src/index.css` (`--brand`, `--cyan`, etc.).
+- **Imágenes de fallback:** URLs dentro de `JourneyStatic.jsx`, `SolutionsExplorer.jsx`, `ProductView.jsx`.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## 7. Cómo reemplazar el objeto 3D
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+1. **Geometría procedural actual:** `src/components/three/ModuleObject.jsx` (módulo del hero) y `ViewerCanvas.jsx` (unidad del explorador/producto).
+2. **Para usar un modelo GLB/GLTF:**
+   - Coloca el archivo en `frontend/public/models/tu-modelo.glb`.
+   - Sustituye el contenido del `group` por:
+     ```jsx
+     import { useGLTF } from "@react-three/drei";
+     const { scene } = useGLTF("/models/tu-modelo.glb");
+     return <primitive object={scene} />;
+     ```
+   - Envuelve el render en `<Suspense>` (ya disponible) y usa `useGLTF.preload(...)`.
 
-## Learn More
+## 8. Funcionalidades simuladas / limitaciones
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- **Formulario:** 100% frontend. **NO** envía ni almacena datos (no hay backend conectado). Muestra una confirmación simulada.
+- **Documentación, fichas y especificaciones del producto:** demostrativas, sin descarga real.
+- **Audio:** drone generado por WebAudio (no archivos), inicia solo tras interacción del usuario.
+- **Sin** datos reales de PERGE: no se inventan años, clientes, certificaciones ni proveedores.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## 9. Accesibilidad y rendimiento
 
-### Code Splitting
+- HTML semántico, jerarquía de encabezados, foco visible (anillo azul), botones reales.
+- Respeta **`prefers-reduced-motion`**: desactiva smooth scroll y 3D, renderiza `JourneyStatic` (alternativa textual completa).
+- **Fallback WebGL:** si WebGL no está disponible, se muestra la narrativa estática con imágenes.
+- 3D adaptativo: menos partículas y sin post-procesado en móvil; canvas montado tras la carga; `frameloop` en demanda fuera del viewport; limpieza de recursos.
+- Modo `?capture=1`: congela el 3D para capturas/QA.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## 10. Resultados de lint / build
 
-### Analyzing the Bundle Size
+- `yarn build` → ver `/tmp/build.log` (compila correctamente; warnings menores de deprecación de webpack ajenos al código).
+- Sin errores de consola en runtime (solo warnings de three.js Clock provenientes de un script externo del entorno).
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## 11. Recomendaciones para una versión productiva
 
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+1. Conectar el formulario a un backend real (FastAPI + almacenamiento) con validación y antispam.
+2. Reemplazar geometrías procedurales por **modelos GLB optimizados** (Draco/meshopt) por categoría real.
+3. Migrar a **Next.js + TypeScript** para SSR/SEO y tipado estricto, si se requiere escalar.
+4. CMS para catálogo (categorías, variantes, fichas, documentos descargables).
+5. Métricas de performance (LCP/INP), pruebas en gama baja y CDN para texturas/HDRIs.
+6. i18n si se necesita inglés, y un sistema de tracking real para "De la necesidad al destino".
