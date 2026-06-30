@@ -1,0 +1,141 @@
+{
+  "theme": "dark",
+  "archetype": "Archetype 4 (Swiss & High-Contrast) + Industrial Premium",
+  "mood": "industrial, technological, precise, contemporary, robust, reliable, international, sober, premium",
+  "typography": {
+    "fonts": [
+      {
+        "role": "headings",
+        "family": "Cabinet Grotesk",
+        "type": "sans-serif",
+        "weights": ["400", "700", "800"],
+        "usage": "H1, H2, large display texts. Use tracking-tight or tracking-tighter."
+      },
+      {
+        "role": "body",
+        "family": "IBM Plex Sans",
+        "type": "sans-serif",
+        "weights": ["300", "400", "500"],
+        "usage": "Paragraphs, long-form text, UI labels."
+      },
+      {
+        "role": "mono",
+        "family": "JetBrains Mono",
+        "type": "monospace",
+        "weights": ["400", "500"],
+        "usage": "Data, coordinates, product codes, technical specs, overlines."
+      }
+    ],
+    "hierarchy": {
+      "h1": "text-5xl sm:text-6xl md:text-7xl font-bold tracking-tighter leading-none",
+      "h2": "text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight",
+      "h3": "text-xl sm:text-2xl font-medium tracking-tight",
+      "h4": "text-lg sm:text-xl font-medium",
+      "body": "text-base leading-relaxed text-neutral-400",
+      "small_label": "text-xs font-mono tracking-[0.2em] uppercase text-neutral-500",
+      "tech_data": "text-sm font-mono text-neutral-300"
+    }
+  },
+  "colors": {
+    "background": {
+      "base": "#0A0A0A",
+      "surface_1": "#121212",
+      "surface_2": "#1A1A1A",
+      "surface_3": "#242424"
+    },
+    "text": {
+      "primary": "#FFFFFF",
+      "secondary": "#A1A1AA",
+      "tertiary": "#71717A",
+      "inverse": "#0A0A0A"
+    },
+    "brand": {
+      "primary": "#005CE6",
+      "primary_hover": "#004BBF",
+      "primary_transparent": "rgba(0, 92, 230, 0.15)",
+      "accent_technical": "#00E6FF"
+    },
+    "borders": {
+      "subtle": "rgba(255, 255, 255, 0.08)",
+      "medium": "rgba(255, 255, 255, 0.15)",
+      "strong": "rgba(255, 255, 255, 0.3)"
+    }
+  },
+  "surfaces": {
+    "glass": "bg-black/60 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)]",
+    "technical_grid": "border-collapse border-b border-r border-white/10",
+    "solid_panel": "bg-[#121212] border border-white/10",
+    "hover_panel": "hover:bg-[#1A1A1A] transition-colors duration-300 border border-transparent hover:border-white/10"
+  },
+  "spacing_and_layout": {
+    "container_padding": "px-4 md:px-8 lg:px-12",
+    "section_spacing": "py-24 md:py-32 lg:py-40",
+    "grid_gap": "gap-4 md:gap-8 lg:gap-12",
+    "layout_modes": {
+      "marketing_hero": "grid-cols-1 lg:grid-cols-12 gap-8 items-center min-h-[90vh]",
+      "bento_features": "grid-cols-1 md:grid-cols-8 lg:grid-cols-12 gap-6",
+      "data_dense": "grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-[#005CE6] text-white hover:bg-[#004BBF] transition-all px-6 py-3 font-medium flex items-center justify-center gap-2 border border-transparent",
+      "secondary": "bg-transparent text-white border border-white/20 hover:border-white/50 hover:bg-white/5 transition-all px-6 py-3 font-medium flex items-center justify-center gap-2",
+      "technical": "font-mono text-xs uppercase tracking-widest bg-[#121212] border border-white/10 hover:border-[#005CE6] text-white px-4 py-2 transition-colors"
+    },
+    "navigation": {
+      "style": "fixed top-0 w-full z-50 bg-black/70 backdrop-blur-md border-b border-white/10 flex justify-between items-center py-4 px-6 md:px-12",
+      "links": "text-sm font-medium text-neutral-400 hover:text-white transition-colors"
+    },
+    "inputs": {
+      "style": "bg-[#121212] border border-white/10 text-white focus:border-[#005CE6] focus:ring-1 focus:ring-[#005CE6] rounded-none px-4 py-3 placeholder:text-neutral-600 font-sans transition-all w-full",
+      "labels": "font-mono text-xs text-neutral-400 uppercase tracking-wider mb-2 block"
+    }
+  },
+  "motion_and_interactions": {
+    "cursor": "Custom contextual dot cursor. Changes to a hollow circle with 'EXPLORAR' or 'VER 3D' text when hovering over 3D canvases. Mix-blend-mode difference.",
+    "scroll_narrative": "GSAP ScrollTrigger used to sequence the 7 stages (Necesidad -> Entrega). Texts fade/slide in on left/right while central 3D object transforms or camera rotates.",
+    "hover_effects": "Text colors shift from gray to white. Subtle 1px borders light up with PERGE Blue. Magnetic effects on buttons.",
+    "page_load": "Industrial loading experience (e.g., counting progress in mono font with wireframe lines drawing in) before revealing the immersive hero.",
+    "audio": "Toggle button fixed in corner. Ambient low-frequency industrial drone sound (off by default)."
+  },
+  "three_js_guidelines": {
+    "library": "React Three Fiber (R3F) + Drei + GSAP",
+    "lighting": "Cinematic studio lighting. High contrast, rim lights. Use RectAreaLights or SpotLights to create metallic reflections. Ambient light should be very low.",
+    "materials": "MeshPhysicalMaterial with high metalness, varying roughness. Dark metallic surfaces, glowing emissive accents (PERGE blue).",
+    "interaction": "Object gently floats or rotates reacting to mouse movement (pointer tied to camera or object rotation).",
+    "fallback": "If WebGL fails, display a high-quality static render or the industrial blueprint image with CSS parallax."
+  },
+  "media": {
+    "icons_library": "@phosphor-icons/react or lucide-react",
+    "image_urls": [
+      {
+        "url": "https://images.unsplash.com/photo-1637142375182-2c378fcbe061?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njl8MHwxfHNlYXJjaHwxfHxpbmR1c3RyaWFsJTIwbWV0YWwlMjB0ZXh0dXJlJTIwZGFya3xlbnwwfHx8YmxhY2t8MTc4Mjg1MTk5NXww&ixlib=rb-4.1.0&q=85",
+        "description": "Dark industrial metal texture. Use for background overlays or solid panel backgrounds with low opacity (10-20%) mix-blend-mode overlay.",
+        "category": "texture"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1570996480724-2f2c6382863a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwxfHxzaGlwcGluZyUyMGNvbnRhaW5lciUyMGxvZ2lzdGljcyUyMHNoaXAlMjBuaWdodHxlbnwwfHx8Ymx1ZXwxNzgyODUxOTk5NXww&ixlib=rb-4.1.0&q=85",
+        "description": "Deep blue night logistics ship. Can be used as a WebGL fallback or for the 'Origen/Importación' narrative sections in the background with heavy black gradient.",
+        "category": "background_logistics"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1620623318802-1c59fc26abe4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNDR8MHwxfHNlYXJjaHwxfHx0ZWNobmljYWwlMjBibHVlcHJpbnQlMjBlbmdpbmVlcmluZyUyMGRhcmt8ZW58MHx8fGJsYWNrX2FuZF93aGl0ZXwxNzgyODUxOTk1fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Dark abstract architecture/blueprint structure. Great for the 'Bodegaje' or 'Soluciones' sections background to add depth.",
+        "category": "background_technical"
+      }
+    ]
+  },
+  "specific_sections": {
+    "hero": "Full screen (min-h-screen). Central 3D canvas (technical object like a valve, motor, or container). Overlay text: 'PERGE Comercializadora' and 'De la necesidad al destino'. Very minimal UI, let the 3D breathe.",
+    "scroll_narrative": "Sticky container pinning the 3D scene. As user scrolls, HTML text blocks fade in to explain the 7 stages. 3D object dynamically reacts via GSAP ScrollTrigger to match each stage.",
+    "product_explorer": "Split screen or bento layout. Left/Center: 3D interactive viewer (rotate/zoom). Right: Technical specs in monospace lists, variants, documentation links, and 'Solicitar cotización' CTA.",
+    "capabilities": "Instead of cards, use an interconnected SVG map or a 'Control Room' dense grid showing Importación, Logística, etc., with glowing active nodes.",
+    "quote_form": "Conceptual form, dark mode. Strict geometric layout. Inputs with thin bottom borders or full bordered dark boxes. 'Enviar requerimiento técnico' final button."
+  },
+  "critical_rules": {
+    "no_generic": "NO Webflow/Shopify standard layouts. Avoid typical border-radius (keep sharp or max 2px).",
+    "accessibility": "Must respect prefers-reduced-motion. High contrast on text against dark backgrounds. Ensure focus states are visible (blue ring).",
+    "testing": "All interactive elements MUST include data-testid attribute (e.g., 'data-testid=\"quote-submit-button\"')."
+  }
+}
