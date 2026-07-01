@@ -2,7 +2,7 @@ import { Logo } from "./Logo";
 
 export const Footer = () => {
   return (
-    <footer data-testid="footer" className="bg-[#0a0a0a] border-t border-white/10">
+    <footer data-testid="footer" className="bg-ink border-t border-white/10">
       <div className="max-w-[1600px] mx-auto px-4 md:px-8 lg:px-12 py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
           <div className="md:col-span-5">

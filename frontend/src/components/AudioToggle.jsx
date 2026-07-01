@@ -84,10 +84,10 @@ export const AudioToggle = () => {
       data-testid="audio-toggle"
       data-cursor={on ? "Silenciar" : "Sonido"}
       aria-label={on ? "Desactivar sonido ambiental" : "Activar sonido ambiental"}
-      className="fixed bottom-5 left-5 z-[9000] flex items-center gap-2 bg-black/60 backdrop-blur-md border border-white/15 hover:border-[#005ce6] px-3 py-2.5 transition-colors group"
+      className="fixed bottom-5 left-5 z-[9000] flex items-center gap-2 bg-black/60 backdrop-blur-md border border-white/15 hover:border-brand px-3 py-2.5 transition-colors group"
     >
       {on ? (
-        <Volume2 size={15} className="text-[#005ce6]" />
+        <Volume2 size={15} className="text-brand" />
       ) : (
         <VolumeX size={15} className="text-neutral-400 group-hover:text-white" />
       )}
@@ -96,9 +96,9 @@ export const AudioToggle = () => {
       </span>
       {on && (
         <span className="flex items-end gap-[2px] h-3">
-          <span className="w-[2px] bg-[#005ce6] animate-[pulse_0.8s_ease-in-out_infinite] h-2" />
-          <span className="w-[2px] bg-[#005ce6] animate-[pulse_0.6s_ease-in-out_infinite] h-3" />
-          <span className="w-[2px] bg-[#005ce6] animate-[pulse_1s_ease-in-out_infinite] h-1.5" />
+          <span className="w-[2px] bg-brand animate-[pulse_0.8s_ease-in-out_infinite] h-2" />
+          <span className="w-[2px] bg-brand animate-[pulse_0.6s_ease-in-out_infinite] h-3" />
+          <span className="w-[2px] bg-brand animate-[pulse_1s_ease-in-out_infinite] h-1.5" />
         </span>
       )}
     </button>

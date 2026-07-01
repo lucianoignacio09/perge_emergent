@@ -56,7 +56,7 @@ export const Navbar = () => {
             onClick={(e) => go(e, "#contacto")}
             data-cursor="Cotizar"
             data-testid="nav-cta"
-            className="bg-[#005ce6] hover:bg-[#004bbf] text-white font-mono text-[11px] tracking-[0.15em] uppercase px-5 py-2.5 transition-colors"
+            className="bg-brand hover:bg-brand-hover text-white font-mono text-[11px] tracking-[0.15em] uppercase px-5 py-2.5 transition-colors"
           >
             Solicitar cotización
           </a>
@@ -88,7 +88,7 @@ export const Navbar = () => {
           <a
             href="#contacto"
             onClick={(e) => go(e, "#contacto")}
-            className="bg-[#005ce6] text-white font-mono text-xs tracking-widest uppercase px-5 py-3 text-center mt-2"
+            className="bg-brand text-white font-mono text-xs tracking-widest uppercase px-5 py-3 text-center mt-2"
             data-testid="nav-mobile-cta"
           >
             Solicitar cotización

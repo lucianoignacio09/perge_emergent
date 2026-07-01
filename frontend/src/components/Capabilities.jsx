@@ -22,13 +22,13 @@ export const Capabilities = () => {
       id="capacidades"
       ref={ref}
       data-testid="capabilities-section"
-      className="relative bg-[#0a0a0a] border-t border-white/10 py-24 md:py-32 lg:py-40 overflow-hidden"
+      className="relative bg-ink border-t border-white/10 py-24 md:py-32 lg:py-40 overflow-hidden"
     >
       <div className="absolute inset-0 tech-grid-bg opacity-30 pointer-events-none" />
       <div className="max-w-[1600px] mx-auto px-4 md:px-8 lg:px-12 relative">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
           <div>
-            <div className="font-mono text-[11px] tracking-[0.3em] text-[#005ce6] uppercase mb-4">
+            <div className="font-mono text-[11px] tracking-[0.3em] text-brand uppercase mb-4">
               04 / Capacidades operativas
             </div>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tighter leading-none max-w-2xl">
@@ -42,7 +42,13 @@ export const Capabilities = () => {
 
         {/* Desktop operative map */}
         <div className="hidden md:block relative">
-          <svg viewBox="0 0 1000 560" className="w-full" style={{ maxHeight: "640px" }}>
+          <svg
+            viewBox="0 0 1000 560"
+            className="w-full"
+            style={{ maxHeight: "640px" }}
+            role="group"
+            aria-label="Mapa de capacidades operativas de PERGE"
+          >
             {/* Connections */}
             {NODES.map((n, i) => {
               const on = active === null || active === i;
@@ -86,8 +92,19 @@ export const Capabilities = () => {
               return (
                 <g
                   key={c.id}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`${c.name}: ${c.desc}`}
                   onMouseEnter={() => setActive(i)}
                   onMouseLeave={() => setActive(null)}
+                  onFocus={() => setActive(i)}
+                  onBlur={() => setActive(null)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setActive(i);
+                    }
+                  }}
                   style={{ cursor: "pointer" }}
                   data-testid={`capability-node-${c.id}`}
                 >
@@ -106,7 +123,10 @@ export const Capabilities = () => {
           </svg>
 
           {/* Active description */}
-          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 text-center min-h-[60px] pointer-events-none">
+          <div
+            className="absolute bottom-0 left-1/2 -translate-x-1/2 text-center min-h-[60px] pointer-events-none"
+            aria-live="polite"
+          >
             {active !== null && (
               <div className="reveal in">
                 <div className="font-display text-2xl font-bold tracking-tight">{CAPABILITIES[active].name}</div>
@@ -119,8 +139,8 @@ export const Capabilities = () => {
         {/* Mobile stacked chain */}
         <div className="md:hidden space-y-px bg-white/10 border border-white/10">
           {CAPABILITIES.map((c, i) => (
-            <div key={c.id} className="bg-[#0a0a0a] p-5 flex items-start gap-4" data-testid={`capability-row-${c.id}`}>
-              <div className="font-mono text-[10px] tracking-widest text-[#005ce6] pt-1">{c.code}</div>
+            <div key={c.id} className="bg-ink p-5 flex items-start gap-4" data-testid={`capability-row-${c.id}`}>
+              <div className="font-mono text-[10px] tracking-widest text-brand pt-1">{c.code}</div>
               <div>
                 <div className="font-display text-lg font-medium tracking-tight">{c.name}</div>
                 <div className="text-neutral-400 text-sm mt-1">{c.desc}</div>

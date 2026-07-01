@@ -26,7 +26,7 @@ export const Loader = ({ onDone }) => {
   return (
     <div
       data-testid="loader"
-      className={`fixed inset-0 z-[9999] bg-[#0a0a0a] flex flex-col items-center justify-center transition-all duration-700 ${
+      className={`fixed inset-0 z-[9999] bg-ink flex flex-col items-center justify-center transition-all duration-700 ${
         hidden ? "opacity-0 pointer-events-none" : "opacity-100"
       }`}
       style={{ clipPath: hidden ? "inset(0 0 100% 0)" : "inset(0 0 0% 0)" }}
@@ -46,13 +46,13 @@ export const Loader = ({ onDone }) => {
           </div>
           <div className="h-px w-full bg-white/10 relative overflow-hidden">
             <div
-              className="absolute left-0 top-0 h-full bg-[#005ce6] transition-[width] duration-150"
+              className="absolute left-0 top-0 h-full bg-brand transition-[width] duration-150"
               style={{ width: `${pct}%` }}
             />
           </div>
           <div className="flex justify-between mt-3 font-mono text-[9px] text-neutral-600">
             <span>ORIGEN</span>
-            <span className="blink text-[#005ce6]">●</span>
+            <span className="blink text-brand">●</span>
             <span>DESTINO</span>
           </div>
         </div>
