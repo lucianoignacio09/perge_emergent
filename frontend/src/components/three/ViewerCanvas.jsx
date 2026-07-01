@@ -71,7 +71,7 @@ export const ViewerCanvas = ({ accent = "#005ce6", autoRotate = true, mobile = f
         <Unit accent={accent} spin={autoRotate} />
         <OrbitControls
           enablePan={false}
-          enableZoom={true}
+          enableZoom={false}
           minDistance={3}
           maxDistance={7}
           autoRotate={autoRotate}

@@ -7,6 +7,7 @@ import { scrollState } from "../lib/scrollState";
 import { useInView } from "../lib/useEnvironment";
 
 const N = JOURNEY_STAGES.length;
+const STAGE_VH = 88; // scroll height per stage (tighter than a full 100vh each)
 
 const JourneyFallback = () => (
   <div className="absolute inset-0 overflow-hidden">
@@ -28,23 +29,35 @@ export const Journey = ({ caps, ready }) => {
   const quality = caps.mobile ? "low" : "high";
   const capture = typeof window !== "undefined" && window.location.search.includes("capture");
 
+  // Scroll-driven progress. Only recomputes on scroll/resize (rAF-throttled),
+  // instead of reading layout every animation frame for the page's whole life.
   useEffect(() => {
-    let raf;
-    const loop = () => {
-      const el = sectionRef.current;
-      if (el) {
-        const rect = el.getBoundingClientRect();
-        const total = el.offsetHeight - window.innerHeight;
-        const p = Math.min(1, Math.max(0, -rect.top / total));
-        scrollState.journeyProgress = p;
-        const active = Math.round(p * (N - 1));
-        scrollState.stage = active;
-        setStage((prev) => (prev !== active ? active : prev));
-      }
-      raf = requestAnimationFrame(loop);
+    const el = sectionRef.current;
+    if (!el) return;
+    let ticking = false;
+    const compute = () => {
+      ticking = false;
+      const rect = el.getBoundingClientRect();
+      const total = el.offsetHeight - window.innerHeight;
+      const p = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
+      scrollState.journeyProgress = p;
+      const active = Math.round(p * (N - 1));
+      scrollState.stage = active;
+      setStage((prev) => (prev !== active ? active : prev));
     };
-    loop();
-    return () => cancelAnimationFrame(raf);
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(compute);
+      }
+    };
+    compute();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   const scrollNext = () => {
@@ -57,7 +70,7 @@ export const Journey = ({ caps, ready }) => {
       id="operacion"
       ref={sectionRef}
       data-testid="journey-section"
-      style={{ height: `${N * 100}vh` }}
+      style={{ height: `${N * STAGE_VH}vh` }}
       className="relative"
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden">

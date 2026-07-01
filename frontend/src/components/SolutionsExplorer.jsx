@@ -75,7 +75,7 @@ export const SolutionsExplorer = ({ caps }) => {
           {/* 3D viewer */}
           <div className="lg:col-span-6 bg-[#0c0c0c] relative min-h-[420px] lg:min-h-[560px] tech-grid-bg">
             <div className="absolute top-4 left-4 z-10 font-mono text-[10px] tracking-widest text-neutral-500 flex items-center gap-2">
-              <RotateCw size={11} /> {caps.mobile ? "TOCA Y ARRASTRA" : "ARRASTRA PARA ROTAR · SCROLL PARA ZOOM"}
+              <RotateCw size={11} /> {caps.mobile ? "TOCA Y ARRASTRA PARA ROTAR" : "ARRASTRA PARA ROTAR"}
             </div>
             <div className="absolute inset-0" data-cursor="Arrastrar">
               {inView && caps.webgl && !caps.reducedMotion ? (

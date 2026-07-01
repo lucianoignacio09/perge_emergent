@@ -46,23 +46,29 @@ export const AudioToggle = () => {
   };
 
   const toggle = async () => {
-    try {
-      if (!on) {
-        if (!nodesRef.current) nodesRef.current = build();
-        const n = nodesRef.current;
-        if (!n) return;
-        setOn(true);
-        ctxRef.current = n.ctx;
+    if (!on) {
+      // Flip UI state first so the label always reflects intent, even if the
+      // browser's autoplay policy rejects the async resume() below.
+      if (!nodesRef.current) nodesRef.current = build();
+      const n = nodesRef.current;
+      if (!n) return; // WebAudio unavailable — leave the toggle off.
+      setOn(true);
+      ctxRef.current = n.ctx;
+      try {
         if (n.ctx.state === "suspended") await n.ctx.resume();
         n.master.gain.cancelScheduledValues(n.ctx.currentTime);
         n.master.gain.linearRampToValueAtTime(0.5, n.ctx.currentTime + 1.2);
-      } else {
-        setOn(false);
-        const n = nodesRef.current;
-        if (n) n.master.gain.linearRampToValueAtTime(0.0, n.ctx.currentTime + 0.6);
+      } catch (e) {
+        // Ramp may fail if the context could not resume; UI stays consistent.
       }
-    } catch (e) {
-      // Audio may be blocked by the browser; keep UI state consistent.
+    } else {
+      setOn(false);
+      const n = nodesRef.current;
+      try {
+        if (n) n.master.gain.linearRampToValueAtTime(0.0, n.ctx.currentTime + 0.6);
+      } catch (e) {
+        /* no-op */
+      }
     }
   };
 
