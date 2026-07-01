@@ -2,6 +2,7 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { Scene3D } from "./three/Scene3D";
+import { Blueprint } from "./Blueprint";
 import { JOURNEY_STAGES } from "../data/demo";
 import { scrollState } from "../lib/scrollState";
 import { useInView } from "../lib/useEnvironment";
@@ -9,17 +10,7 @@ import { useInView } from "../lib/useEnvironment";
 const N = JOURNEY_STAGES.length;
 const STAGE_VH = 88; // scroll height per stage (tighter than a full 100vh each)
 
-const JourneyFallback = () => (
-  <div className="absolute inset-0 overflow-hidden">
-    <img
-      src="https://images.unsplash.com/photo-1570996480724-2f2c6382863a?crop=entropy&cs=srgb&fm=jpg&q=70&w=1600"
-      alt="Operación logística portuaria"
-      className="w-full h-full object-cover opacity-40"
-    />
-    <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/80 via-[#0a0a0a]/40 to-[#0a0a0a]" />
-    <div className="absolute inset-0 tech-grid-bg opacity-30" />
-  </div>
-);
+const JourneyFallback = () => <Blueprint variant="route" label="Vista técnica · origen → destino" />;
 
 export const Journey = ({ caps, ready }) => {
   const sectionRef = useRef(null);
@@ -99,7 +90,7 @@ export const Journey = ({ caps, ready }) => {
         {/* Top-left HUD */}
         <div className="absolute top-24 left-4 md:left-8 lg:left-12 pointer-events-none">
           <div className="font-mono text-[10px] tracking-[0.25em] text-neutral-500 uppercase flex items-center gap-2">
-            <span className="w-1.5 h-1.5 bg-[#005ce6] pulse-dot" />
+            <span className="w-1.5 h-1.5 bg-brand pulse-dot" />
             {JOURNEY_STAGES[stage].meta}
           </div>
         </div>
@@ -117,7 +108,7 @@ export const Journey = ({ caps, ready }) => {
               </span>
               <span
                 className={`h-px transition-all duration-300 ${
-                  i === stage ? "w-8 bg-[#005ce6]" : "w-3 bg-white/20"
+                  i === stage ? "w-8 bg-brand" : "w-3 bg-white/20"
                 }`}
               />
             </div>
@@ -129,12 +120,12 @@ export const Journey = ({ caps, ready }) => {
           <div className="w-full max-w-[1600px] mx-auto px-4 md:px-8 lg:px-12 pb-24 md:pb-0">
             {stage === 0 ? (
               <div className="max-w-3xl" key="hero">
-                <div className="font-mono text-[11px] tracking-[0.3em] text-[#005ce6] uppercase mb-5 reveal in">
+                <div className="font-mono text-[11px] tracking-[0.3em] text-brand uppercase mb-5 reveal in">
                   {JOURNEY_STAGES[0].kicker}
                 </div>
                 <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tighter leading-[0.98] reveal in">
                   Productos, abastecimiento y logística{" "}
-                  <span className="text-[#005ce6]">conectados</span> en una misma operación.
+                  <span className="text-brand">conectados</span> en una misma operación.
                 </h1>
                 <p className="text-base md:text-lg text-neutral-400 max-w-xl mt-6 leading-relaxed reveal in">
                   {JOURNEY_STAGES[0].body}
@@ -144,7 +135,7 @@ export const Journey = ({ caps, ready }) => {
                     onClick={() => document.querySelector("#soluciones")?.scrollIntoView({ behavior: "smooth" })}
                     data-cursor="Explorar"
                     data-testid="hero-explore-btn"
-                    className="group bg-[#005ce6] hover:bg-[#004bbf] text-white font-mono text-xs tracking-[0.15em] uppercase px-7 py-4 flex items-center gap-3 transition-colors"
+                    className="group bg-brand hover:bg-brand-hover text-white font-mono text-xs tracking-[0.15em] uppercase px-7 py-4 flex items-center gap-3 transition-colors"
                   >
                     Explorar soluciones
                     <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
@@ -172,7 +163,7 @@ export const Journey = ({ caps, ready }) => {
             ) : (
               <div className="max-w-2xl" key={stage}>
                 <div className="reveal in">
-                  <div className="font-mono text-[11px] tracking-[0.3em] text-[#005ce6] uppercase mb-4">
+                  <div className="font-mono text-[11px] tracking-[0.3em] text-brand uppercase mb-4">
                     {JOURNEY_STAGES[stage].code} / {JOURNEY_STAGES[stage].kicker}
                   </div>
                   <h2 className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tighter leading-none mb-5">

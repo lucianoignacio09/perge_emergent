@@ -7,9 +7,11 @@ import { Navbar } from "@/components/Navbar";
 import { AudioToggle } from "@/components/AudioToggle";
 import { Journey } from "@/components/Journey";
 import { JourneyStatic } from "@/components/JourneyStatic";
+import { ValueProps } from "@/components/ValueProps";
 import { SolutionsExplorer } from "@/components/SolutionsExplorer";
 import { ProductView } from "@/components/ProductView";
 import { Capabilities } from "@/components/Capabilities";
+import { CommercialProcess } from "@/components/CommercialProcess";
 import { QuoteForm } from "@/components/QuoteForm";
 import { Footer } from "@/components/Footer";
 import { initPointerTracking } from "@/lib/scrollState";
@@ -52,17 +54,22 @@ function App() {
   }, [loaded]);
 
   return (
-    <div className="App grain bg-[#0a0a0a]" id="top">
+    <div className="App grain bg-ink" id="top">
+      <a href="#main" className="skip-link">
+        Saltar al contenido
+      </a>
       <Loader onDone={() => setLoaded(true)} />
       <Cursor />
       <Navbar />
       <AudioToggle />
 
-      <main>
+      <main id="main" tabIndex={-1}>
         {caps.webgl && !caps.reducedMotion ? <Journey caps={caps} ready={loaded} /> : <JourneyStatic />}
+        <ValueProps />
         <SolutionsExplorer caps={caps} />
         <ProductView caps={caps} />
         <Capabilities />
+        <CommercialProcess />
         <QuoteForm />
       </main>
       <Footer />

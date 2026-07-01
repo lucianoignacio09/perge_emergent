@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { ArrowUpRight, Plus, RotateCw } from "lucide-react";
 import { ViewerCanvas } from "./three/ViewerCanvas";
+import { Blueprint } from "./Blueprint";
 import { CATEGORIES } from "../data/demo";
 import { useInView } from "../lib/useEnvironment";
 
@@ -22,12 +23,12 @@ export const SolutionsExplorer = ({ caps }) => {
       id="soluciones"
       ref={ref}
       data-testid="solutions-section"
-      className="relative bg-[#0a0a0a] border-t border-white/10 py-24 md:py-32 lg:py-40"
+      className="relative bg-ink border-t border-white/10 py-24 md:py-32 lg:py-40"
     >
       <div className="max-w-[1600px] mx-auto px-4 md:px-8 lg:px-12">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
           <div>
-            <div className="font-mono text-[11px] tracking-[0.3em] text-[#005ce6] uppercase mb-4">
+            <div className="font-mono text-[11px] tracking-[0.3em] text-brand uppercase mb-4">
               02 / Explorador conceptual
             </div>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tighter leading-none max-w-2xl">
@@ -41,7 +42,7 @@ export const SolutionsExplorer = ({ caps }) => {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-px bg-white/10 border border-white/10">
           {/* Category list */}
-          <div className="lg:col-span-3 bg-[#0a0a0a]">
+          <div className="lg:col-span-3 bg-ink">
             {CATEGORIES.map((c, i) => (
               <button
                 key={c.id}
@@ -52,7 +53,7 @@ export const SolutionsExplorer = ({ caps }) => {
                 data-cursor="Explorar"
                 data-testid={`category-${c.id}`}
                 className={`w-full text-left px-5 py-5 border-b border-white/10 last:border-b-0 transition-colors group ${
-                  i === active ? "bg-[#121212]" : "hover:bg-[#101010]"
+                  i === active ? "bg-ink-1" : "hover:bg-[#101010]"
                 }`}
               >
                 <div className="flex items-center justify-between">
@@ -81,13 +82,7 @@ export const SolutionsExplorer = ({ caps }) => {
               {inView && caps.webgl && !caps.reducedMotion ? (
                 <ViewerCanvas accent={cat.accent} autoRotate mobile={caps.mobile} />
               ) : (
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <img
-                    src="https://images.unsplash.com/photo-1620623318802-1c59fc26abe4?crop=entropy&cs=srgb&fm=jpg&q=70&w=900"
-                    alt="Esquema técnico de solución"
-                    className="max-h-[80%] object-contain opacity-50"
-                  />
-                </div>
+                <Blueprint variant="unit" accent={cat.accent} label="Esquema técnico" />
               )}
             </div>
 
@@ -103,9 +98,9 @@ export const SolutionsExplorer = ({ caps }) => {
                   aria-label={h.label}
                 >
                   <span className="relative flex items-center justify-center">
-                    <span className="absolute w-7 h-7 rounded-full border border-[#005ce6]/50 animate-ping" />
-                    <span className="w-5 h-5 rounded-full bg-black/70 border border-[#005ce6] flex items-center justify-center">
-                      <Plus size={11} className="text-[#005ce6]" />
+                    <span className="absolute w-7 h-7 rounded-full border border-brand/50 animate-ping" />
+                    <span className="w-5 h-5 rounded-full bg-black/70 border border-brand flex items-center justify-center">
+                      <Plus size={11} className="text-brand" />
                     </span>
                   </span>
                   {openHot === h.id && (
@@ -118,7 +113,7 @@ export const SolutionsExplorer = ({ caps }) => {
           </div>
 
           {/* Specs panel */}
-          <div className="lg:col-span-3 bg-[#0a0a0a] p-6 flex flex-col">
+          <div className="lg:col-span-3 bg-ink p-6 flex flex-col">
             <div className="font-mono text-[10px] tracking-widest uppercase text-neutral-500 mb-1">
               Especificación de ejemplo
             </div>
@@ -144,7 +139,7 @@ export const SolutionsExplorer = ({ caps }) => {
                 onClick={() => document.querySelector("#producto")?.scrollIntoView({ behavior: "smooth" })}
                 data-cursor="Ver producto"
                 data-testid="explorer-view-product"
-                className="w-full bg-[#005ce6] hover:bg-[#004bbf] text-white font-mono text-[11px] tracking-widest uppercase py-3 flex items-center justify-center gap-2 transition-colors"
+                className="w-full bg-brand hover:bg-brand-hover text-white font-mono text-[11px] tracking-widest uppercase py-3 flex items-center justify-center gap-2 transition-colors"
               >
                 Ver producto <ArrowUpRight size={13} />
               </button>

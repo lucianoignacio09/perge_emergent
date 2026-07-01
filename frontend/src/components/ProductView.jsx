@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { FileText, ArrowUpRight, Layers } from "lucide-react";
 import { ViewerCanvas } from "./three/ViewerCanvas";
+import { Blueprint } from "./Blueprint";
 import { PRODUCT } from "../data/demo";
 import { useInView } from "../lib/useEnvironment";
 
@@ -19,7 +20,7 @@ export const ProductView = ({ caps }) => {
     >
       <div className="max-w-[1600px] mx-auto px-4 md:px-8 lg:px-12">
         <div className="mb-14">
-          <div className="font-mono text-[11px] tracking-[0.3em] text-[#005ce6] uppercase mb-4">
+          <div className="font-mono text-[11px] tracking-[0.3em] text-brand uppercase mb-4">
             03 / Vista de producto
           </div>
           <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tighter leading-none">
@@ -29,7 +30,7 @@ export const ProductView = ({ caps }) => {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-px bg-white/10 border border-white/10">
           {/* Viewer */}
-          <div className="bg-[#0a0a0a] relative min-h-[440px] lg:min-h-[640px] tech-grid-bg">
+          <div className="bg-ink relative min-h-[440px] lg:min-h-[640px] tech-grid-bg">
             <div className="absolute top-5 left-5 z-10">
               <div className="font-mono text-[10px] tracking-widest text-neutral-500">{PRODUCT.code}</div>
               <div className="font-mono text-[9px] tracking-widest text-neutral-600 mt-1 flex items-center gap-1.5">
@@ -40,13 +41,7 @@ export const ProductView = ({ caps }) => {
               {inView && caps.webgl && !caps.reducedMotion ? (
                 <ViewerCanvas accent={v.color} autoRotate mobile={caps.mobile} />
               ) : (
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <img
-                    src="https://images.unsplash.com/photo-1637142375182-2c378fcbe061?crop=entropy&cs=srgb&fm=jpg&q=70&w=900"
-                    alt="Render de producto industrial"
-                    className="max-h-full object-cover opacity-50"
-                  />
-                </div>
+                <Blueprint variant="unit" accent={v.color} label="Render demostrativo" />
               )}
             </div>
             {/* Variant selector */}
@@ -70,8 +65,8 @@ export const ProductView = ({ caps }) => {
           </div>
 
           {/* Info */}
-          <div className="bg-[#0a0a0a] p-7 md:p-10 flex flex-col">
-            <div className="font-mono text-[11px] tracking-widest text-[#005ce6] uppercase mb-2">
+          <div className="bg-ink p-7 md:p-10 flex flex-col">
+            <div className="font-mono text-[11px] tracking-widest text-brand uppercase mb-2">
               {PRODUCT.category}
             </div>
             <h3 className="font-display text-3xl md:text-4xl font-bold tracking-tight leading-none mb-3">
@@ -89,7 +84,7 @@ export const ProductView = ({ caps }) => {
             {/* Specs grid */}
             <div className="grid grid-cols-2 gap-px bg-white/10 border border-white/10 mb-7">
               {PRODUCT.specs.map((s) => (
-                <div key={s.k} className="bg-[#0a0a0a] p-4">
+                <div key={s.k} className="bg-ink p-4">
                   <div className="font-mono text-[9px] tracking-widest uppercase text-neutral-500 mb-1">{s.k}</div>
                   <div className="text-sm text-neutral-200">{s.v}</div>
                 </div>
@@ -103,7 +98,7 @@ export const ProductView = ({ caps }) => {
                 <ul className="space-y-2">
                   {PRODUCT.features.map((f) => (
                     <li key={f} className="text-sm text-neutral-300 flex gap-2">
-                      <span className="text-[#005ce6] mt-0.5">—</span> {f}
+                      <span className="text-brand mt-0.5">—</span> {f}
                     </li>
                   ))}
                 </ul>
@@ -132,7 +127,7 @@ export const ProductView = ({ caps }) => {
                     data-cursor="Ver"
                     data-testid={`doc-${d.slice(0, 5)}`}
                     onClick={() => document.querySelector("#contacto")?.scrollIntoView({ behavior: "smooth" })}
-                    className="w-full bg-[#0a0a0a] hover:bg-[#141414] transition-colors flex items-center justify-between px-4 py-3 text-left"
+                    className="w-full bg-ink hover:bg-[#141414] transition-colors flex items-center justify-between px-4 py-3 text-left"
                   >
                     <span className="text-sm text-neutral-300 flex items-center gap-2">
                       <FileText size={13} className="text-neutral-500" /> {d}
@@ -148,7 +143,7 @@ export const ProductView = ({ caps }) => {
                 onClick={() => document.querySelector("#contacto")?.scrollIntoView({ behavior: "smooth" })}
                 data-cursor="Cotizar"
                 data-testid="product-quote-btn"
-                className="flex-1 bg-[#005ce6] hover:bg-[#004bbf] text-white font-mono text-[11px] tracking-widest uppercase py-4 flex items-center justify-center gap-2 transition-colors"
+                className="flex-1 bg-brand hover:bg-brand-hover text-white font-mono text-[11px] tracking-widest uppercase py-4 flex items-center justify-center gap-2 transition-colors"
               >
                 Solicitar cotización <ArrowUpRight size={14} />
               </button>

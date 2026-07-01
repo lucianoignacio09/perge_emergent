@@ -75,6 +75,45 @@ export const JOURNEY_STAGES = [
   },
 ];
 
+// Propuesta de valor — parte de las capacidades que el brief establece que
+// PERGE ya posee (importación, bodegaje, transporte, logística, red de
+// contactos, base de clientes, infraestructura). No inventa cifras ni clientes.
+export const VALUE_PROPS = [
+  {
+    code: "VAL.01",
+    title: "Infraestructura que ya opera",
+    body:
+      "La comercializadora no parte de cero: se apoya en capacidades reales de importación, bodegaje y transporte que PERGE ya ejecuta.",
+  },
+  {
+    code: "VAL.02",
+    title: "Productos técnicos, no genéricos",
+    body:
+      "Catálogo orientado a productos especializados, configurables o bajo requerimiento, con asesoría y cotización cuando el producto lo exige.",
+  },
+  {
+    code: "VAL.03",
+    title: "Una sola operación coordinada",
+    body:
+      "Del abastecimiento a la entrega, un mismo responsable coordina origen, importación, almacenamiento y despacho.",
+  },
+  {
+    code: "VAL.04",
+    title: "Pensada para escalar",
+    body:
+      "Enfocada en clientes B2B, con una estructura preparada para sumar categorías, variantes y, más adelante, atención B2C.",
+  },
+];
+
+// Proceso comercial — qué ocurre tras un requerimiento (distinto del recorrido
+// físico del producto que narra la sección de operación).
+export const PROCESS = [
+  { code: "P.01", title: "Requerimiento", body: "Planteas un producto, una especificación técnica o un problema a resolver." },
+  { code: "P.02", title: "Evaluación", body: "Analizamos viabilidad, variantes y origen, y proponemos una alternativa." },
+  { code: "P.03", title: "Cotización", body: "Formalizamos alcance, condiciones y la coordinación logística necesaria." },
+  { code: "P.04", title: "Coordinación y entrega", body: "Gestionamos abastecimiento, importación, bodegaje y despacho hasta destino." },
+];
+
 export const CATEGORIES = [
   {
     id: "equipamiento",
