@@ -1,5 +1,4 @@
-@import url("https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,700,500,400&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap");
+/* Fonts are loaded via <link> in public/index.html (parallel, non-render-blocking). */
 
 @tailwind base;
 @tailwind components;
@@ -35,12 +34,7 @@ body {
   overflow-x: hidden;
 }
 
-.font-display {
-  font-family: "Cabinet Grotesk", "IBM Plex Sans", sans-serif;
-}
-.font-mono {
-  font-family: "JetBrains Mono", monospace;
-}
+/* Font utilities (font-display / font-sans / font-mono) come from tailwind.config.js */
 
 /* Selection */
 ::selection {
