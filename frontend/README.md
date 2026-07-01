@@ -1,112 +1,110 @@
 # PERGE Comercializadora — Experiencia web conceptual
 
-> Experiencia demostrativa de alto impacto: **“De la necesidad al destino”**.
+> Experiencia demostrativa de alto impacto: **"De la necesidad al destino"**.
 > Todo el contenido (categorías, productos, especificaciones, datos) es **conceptual** y no constituye afirmaciones verificadas sobre PERGE.
+
+Esta versión es una **evolución auditada** del prototipo original de Emergent. Ver la auditoría completa y las decisiones en [`../docs`](../docs): `EMERGENT_AUDIT.md`, `VISUAL_RESCUE_MATRIX.md`, `PERGE_VISUAL_DIRECTION.md`, `INTEGRATION_STRATEGY.md`, `CONTENT_PENDING.md`.
 
 ---
 
-## 1. Concepto creativo
+## 1. Concepto
 
-La web representa el recorrido de un producto a través de la operación de PERGE Comercializadora:
+El recorrido de un producto a través de la operación de PERGE:
 **Necesidad → Solución → Origen → Importación → Bodegaje → Transporte → Entrega.**
+Un **módulo industrial 3D** (costura emisiva azul + anillos técnicos) se ensambla y avanza con el scroll; partículas representan el flujo logístico; la cámara orbita y se aleja. El cierre lleva del impacto visual a la acción comercial (cotización / requerimiento técnico).
 
-Un **módulo industrial 3D** (con costura emisiva azul y anillos técnicos orbitando) actúa como el "producto" que se ensambla y avanza mientras el usuario hace scroll. Partículas representan el flujo logístico; la cámara orbita y se aleja a medida que avanza el relato. El cierre lleva del impacto visual a la acción comercial (cotización / requerimiento técnico).
+## 2. Stack
 
-## 2. Decisiones de diseño
-
-- **Dirección artística:** industrial, sobria, técnica. Fondo carbón `#0A0A0A`, superficies grafito, retículas técnicas y grano sutil.
-- **Acento de marca:** azul PERGE `#005CE6` (derivado del logo) + cian técnico `#00E6FF` para datos/estados. Sin gradientes púrpura.
-- **Tipografía:** `Cabinet Grotesk` (display), `IBM Plex Sans` (texto), `JetBrains Mono` (datos, códigos, coordenadas, etiquetas).
-- **Layout:** asimétrico, alineado a la izquierda, mucho espacio, ritmo editorial; rejillas tipo "data-dense" con bordes de 1px.
-- **Microinteracciones:** cursor contextual, botones con hover de borde azul, subrayados animados, reveals en scroll, HUD con coordenadas.
-
-## 3. Tecnologías utilizadas
-
-- **React 19** (CRA + CRACO).
+- **React 19** (CRA + CRACO). *Nota: CRA está deprecado upstream; ver `INTEGRATION_STRATEGY.md` para la ruta a Vite/Next.*
 - **3D:** `three`, `@react-three/fiber` v9, `@react-three/drei` v10, `@react-three/postprocessing` (Bloom + Vignette).
-- **Animación / scroll:** `gsap` y **`lenis`** (smooth scroll).
+- **Scroll:** `lenis` (smooth scroll, respeta `prefers-reduced-motion`).
 - **Iconos:** `lucide-react`.
-- **Estilos:** TailwindCSS + CSS variables.
-- **Audio:** WebAudio API (drone industrial generado, sin archivos), apagado por defecto.
+- **Estilos:** TailwindCSS con **tokens de marca centralizados** (`brand/cyan/ink`, fuentes) + CSS variables.
+- **Audio:** WebAudio API (drone generado, sin archivos), apagado por defecto.
 
-## 4. Dependencias agregadas
+Sin GSAP, sin framer-motion, sin react-query/swr/axios, sin shadcn/ui: se eliminaron ~50 dependencias muertas del prototipo original (ver auditoría).
 
+## 3. Requisitos e instalación
+
+Este proyecto usa **yarn (classic) vía corepack**. Con npm falla el build por un conflicto de hoisting de `ajv` (react-scripts 5 + React 19).
+
+```bash
+corepack enable
+cd frontend
+corepack yarn install
+corepack yarn build        # build de producción → frontend/build
+corepack yarn start        # dev server (craco) en :3000
 ```
-three  @react-three/fiber  @react-three/drei  @react-three/postprocessing  gsap  lenis
+
+Verificación rápida de un build servido:
+
+```bash
+npx -y serve -s frontend/build -l 4173
 ```
 
-## 5. Archivos principales
+## 4. Estructura
 
 ```
 frontend/src/
-├── App.js                       # Composición + Lenis + loader gating + reveals
-├── index.css                    # Fuentes, variables, cursor, grano, utilidades
-├── data/demo.js                 # Contenido demostrativo (etapas, categorías, producto, capacidades)
+├── App.js                       # Composición + Lenis + loader gating + reveals + skip-link
+├── index.css                    # Fuentes, variables, cursor, grano, focus, sr-only
+├── data/demo.js                 # Contenido demostrativo (etapas, valor, proceso, categorías, producto, capacidades)
 ├── lib/
 │   ├── scrollState.js           # Estado compartido para el render loop 3D (sin re-render)
-│   └── useEnvironment.js        # Detección WebGL / reduced-motion / mobile / useInView
+│   ├── useEnvironment.js        # Detección WebGL / reduced-motion / mobile / useInView
+│   └── utils.js                 # cn() (clsx + tailwind-merge)
 └── components/
-    ├── Loader.jsx               # Carga industrial (contador mono)
-    ├── Cursor.jsx               # Cursor contextual (desactivado en táctil)
-    ├── Navbar.jsx / AudioToggle.jsx / Logo.jsx / Footer.jsx
-    ├── Journey.jsx              # Narrativa 3D con scroll (7 etapas, canvas pinneado)
-    ├── JourneyStatic.jsx        # Fallback accesible / sin WebGL / reduced-motion
-    ├── SolutionsExplorer.jsx    # Explorador de categorías + visor 3D + hotspots
-    ├── ProductView.jsx          # Ficha de producto demostrativa (3D, specs, variantes, docs)
-    ├── Capabilities.jsx         # Mapa operativo interconectado (SVG)
-    ├── QuoteForm.jsx            # Formulario conceptual (solo frontend)
+    ├── Loader / Cursor / Navbar / AudioToggle / Logo / Footer
+    ├── Journey.jsx              # Hero + narrativa 3D con scroll (7 etapas, canvas pinneado)
+    ├── JourneyStatic.jsx        # Fallback accesible (sin WebGL / reduced-motion) con Blueprint
+    ├── ValueProps.jsx           # 01 · Propuesta de valor
+    ├── SolutionsExplorer.jsx    # 02 · Explorador de categorías + visor 3D + hotspots
+    ├── ProductView.jsx          # 03 · Ficha de producto demostrativa
+    ├── Capabilities.jsx         # 04 · Mapa operativo SVG (accesible por teclado)
+    ├── CommercialProcess.jsx    # 05 · Proceso comercial
+    ├── QuoteForm.jsx            # 06 · Formulario conceptual accesible (solo frontend)
+    ├── Blueprint.jsx           # Fondo técnico SVG propio (fallback sin canvas)
     └── three/
-        ├── Scene3D.jsx          # Luces, environment (Lightformers), cámara, postFX
-        ├── ModuleObject.jsx     # Objeto 3D principal (se ensambla por etapa)
+        ├── Scene3D.jsx          # Luces, environment, cámara, postFX
+        ├── ModuleObject.jsx     # Objeto 3D del hero (se ensambla por etapa)
         ├── FlowParticles.jsx    # Partículas de flujo logístico
-        └── ViewerCanvas.jsx     # Visor 3D reutilizable (explorador + producto)
+        └── ViewerCanvas.jsx     # Visor 3D reutilizable (rotación, sin zoom para no atrapar el scroll)
 ```
 
-## 6. Cómo modificar contenido
+## 5. Cómo modificar contenido
 
-- **Textos / etapas / categorías / producto / capacidades:** edita **`src/data/demo.js`** (centraliza todo el contenido).
-- **Mensaje del hero:** `src/components/Journey.jsx` (bloque `stage === 0`) y `JourneyStatic.jsx`.
-- **Colores / fuentes:** variables CSS en `src/index.css` (`--brand`, `--cyan`, etc.).
-- **Imágenes de fallback:** URLs dentro de `JourneyStatic.jsx`, `SolutionsExplorer.jsx`, `ProductView.jsx`.
+- **Textos / etapas / valor / proceso / categorías / producto / capacidades:** `src/data/demo.js` (centraliza todo).
+- **Colores / fuentes:** tokens en `tailwind.config.js` (`brand`, `cyan`, `ink`, `font-display/sans/mono`).
+- **Mensaje del hero:** `Journey.jsx` (bloque `stage === 0`) y `JourneyStatic.jsx`.
+- **Fondos fallback:** componente `Blueprint.jsx` (variantes `route` / `unit` / `node`). No se usan imágenes externas.
 
-## 7. Cómo reemplazar el objeto 3D
+## 6. Reemplazar el objeto 3D por un GLB
 
-1. **Geometría procedural actual:** `src/components/three/ModuleObject.jsx` (módulo del hero) y `ViewerCanvas.jsx` (unidad del explorador/producto).
-2. **Para usar un modelo GLB/GLTF:**
-   - Coloca el archivo en `frontend/public/models/tu-modelo.glb`.
-   - Sustituye el contenido del `group` por:
-     ```jsx
-     import { useGLTF } from "@react-three/drei";
-     const { scene } = useGLTF("/models/tu-modelo.glb");
-     return <primitive object={scene} />;
-     ```
-   - Envuelve el render en `<Suspense>` (ya disponible) y usa `useGLTF.preload(...)`.
+1. Coloca el archivo en `public/models/tu-modelo.glb`.
+2. En `ModuleObject.jsx` / `ViewerCanvas.jsx` sustituye la geometría por:
+   ```jsx
+   import { useGLTF } from "@react-three/drei";
+   const { scene } = useGLTF("/models/tu-modelo.glb");
+   return <primitive object={scene} />;
+   ```
+3. Usa `<Suspense>` (ya presente) y `useGLTF.preload("/models/tu-modelo.glb")`. Optimiza con Draco/meshopt.
 
-## 8. Funcionalidades simuladas / limitaciones
+## 7. Funcionalidades simuladas / limitaciones
 
-- **Formulario:** 100% frontend. **NO** envía ni almacena datos (no hay backend conectado). Muestra una confirmación simulada.
-- **Documentación, fichas y especificaciones del producto:** demostrativas, sin descarga real.
-- **Audio:** drone generado por WebAudio (no archivos), inicia solo tras interacción del usuario.
-- **Sin** datos reales de PERGE: no se inventan años, clientes, certificaciones ni proveedores.
+- **Formulario:** 100% frontend, **no** envía ni almacena datos. Confirmación simulada.
+- **Docs / fichas / specs del producto:** demostrativas, sin descarga real.
+- **Audio:** drone WebAudio (sin archivos), inicia tras interacción.
+- **Sin** datos reales de PERGE (ver `docs/CONTENT_PENDING.md`).
 
-## 9. Accesibilidad y rendimiento
+## 8. Accesibilidad y rendimiento
 
-- HTML semántico, jerarquía de encabezados, foco visible (anillo azul), botones reales.
-- Respeta **`prefers-reduced-motion`**: desactiva smooth scroll y 3D, renderiza `JourneyStatic` (alternativa textual completa).
-- **Fallback WebGL:** si WebGL no está disponible, se muestra la narrativa estática con imágenes.
-- 3D adaptativo: menos partículas y sin post-procesado en móvil; canvas montado tras la carga; `frameloop` en demanda fuera del viewport; limpieza de recursos.
-- Modo `?capture=1`: congela el 3D para capturas/QA.
+- HTML semántico, `main` landmark, **skip-link**, foco visible (anillo azul `:focus-visible`).
+- Respeta **`prefers-reduced-motion`**: desactiva Lenis y 3D, sirve la narrativa estática.
+- **Fallback sin WebGL:** `Blueprint` SVG propio.
+- Formulario accesible: labels asociadas, `aria-invalid`, errores en `role="alert"`.
+- Mapa de capacidades operable por teclado.
+- 3D adaptativo: menos partículas y sin postFX en móvil; `frameloop` en demanda fuera de viewport; scroll medido con listener pasivo (rAF-throttle), no cada frame. `?capture=1` congela el 3D para QA.
 
-## 10. Resultados de lint / build
+## 9. Estado de build
 
-- `yarn build` → ver `/tmp/build.log` (compila correctamente; warnings menores de deprecación de webpack ajenos al código).
-- Sin errores de consola en runtime (solo warnings de three.js Clock provenientes de un script externo del entorno).
-
-## 11. Recomendaciones para una versión productiva
-
-1. Conectar el formulario a un backend real (FastAPI + almacenamiento) con validación y antispam.
-2. Reemplazar geometrías procedurales por **modelos GLB optimizados** (Draco/meshopt) por categoría real.
-3. Migrar a **Next.js + TypeScript** para SSR/SEO y tipado estricto, si se requiere escalar.
-4. CMS para catálogo (categorías, variantes, fichas, documentos descargables).
-5. Métricas de performance (LCP/INP), pruebas en gama baja y CDN para texturas/HDRIs.
-6. i18n si se necesita inglés, y un sistema de tracking real para "De la necesidad al destino".
+`corepack yarn build` compila correctamente (`Compiled successfully`), ~369 kB gzip JS (dominado por el 3D) + ~6 kB CSS. Sin errores de consola en runtime (solo warnings benignos de `three` — `THREE.Clock` — y de precisión de shaders a nivel GPU).
